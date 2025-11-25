@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://dta78eg5afl1h"]
+
+[ext_resource type="Script" uid="uid://d2f1uotmbmmwp" path="res://gun.gd" id="1_dk5gl"]
+[ext_resource type="Texture2D" uid="uid://ctpm3fepsy3bp" path="res://Assets/Weapons/AK47.png" id="1_vk1bi"]
+
+[node name="Gun" type="Node2D"]
+script = ExtResource("1_dk5gl")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(5, 2)
+scale = Vector2(0.8125, 0.78125)
+texture = ExtResource("1_vk1bi")
+
+[node name="Marker2D" type="Marker2D" parent="."]
+position = Vector2(19, -1)

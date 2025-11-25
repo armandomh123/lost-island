@@ -1,0 +1,27 @@
+[gd_resource type="Theme" load_steps=6 format=3 uid="uid://cmjq58fujimbt"]
+
+[ext_resource type="FontFile" uid="uid://bk65dpjpijgnq" path="res://Assets/Jersey10-Regular.ttf" id="1_470mv"]
+[ext_resource type="Texture2D" uid="uid://d2ttrgjdbtman" path="res://Assets/kenney_ui-pack-adventure/Vector/button_brown.svg" id="2_a2l2q"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0omi4"]
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+texture = ExtResource("2_a2l2q")
+modulate_color = Color(1, 1, 1, 0.39215687)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_58jnp"]
+texture = ExtResource("2_a2l2q")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_a2l2q"]
+texture = ExtResource("2_a2l2q")
+
+[resource]
+Button/colors/font_color = Color(0.42745098, 0.29411766, 0.15294118, 1)
+Button/colors/font_hover_color = Color(0.42745098, 0.29411766, 0.15294118, 1)
+Button/constants/align_to_largest_stylebox = 20
+Button/font_sizes/font_size = 21
+Button/fonts/font = ExtResource("1_470mv")
+Button/styles/disabled = SubResource("StyleBoxTexture_0omi4")
+Button/styles/hover = SubResource("StyleBoxTexture_58jnp")
+Button/styles/normal = SubResource("StyleBoxTexture_a2l2q")

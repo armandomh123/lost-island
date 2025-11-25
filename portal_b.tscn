@@ -1,0 +1,86 @@
+[gd_scene load_steps=13 format=3 uid="uid://dkdk81wtoig5g"]
+
+[ext_resource type="Script" uid="uid://beu42y0jga6ly" path="res://portal.gd" id="1_ibswi"]
+[ext_resource type="Texture2D" uid="uid://bx2h7j8ic2eiy" path="res://Assets/PORTAL ORANGE-Sheet.png" id="2_wl2n0"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6r214"]
+radius = 8.0
+height = 50.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_28mlr"]
+atlas = ExtResource("2_wl2n0")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lokh7"]
+atlas = ExtResource("2_wl2n0")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ul1bm"]
+atlas = ExtResource("2_wl2n0")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2i5nh"]
+atlas = ExtResource("2_wl2n0")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i70l3"]
+atlas = ExtResource("2_wl2n0")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xy3ph"]
+atlas = ExtResource("2_wl2n0")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h3io4"]
+atlas = ExtResource("2_wl2n0")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_58d2m"]
+atlas = ExtResource("2_wl2n0")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yim8h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_28mlr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lokh7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ul1bm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2i5nh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i70l3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xy3ph")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h3io4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_58d2m")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Portal_B" type="Area2D"]
+script = ExtResource("1_ibswi")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-2, 3)
+shape = SubResource("CapsuleShape2D_6r214")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_yim8h")
+autoplay = "default"
+frame_progress = 0.12719919
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

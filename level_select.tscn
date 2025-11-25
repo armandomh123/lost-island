@@ -1,0 +1,95 @@
+[gd_scene load_steps=7 format=3 uid="uid://c8tip3bfx1qmh"]
+
+[ext_resource type="Script" uid="uid://bhtgysc71hiub" path="res://level_select.gd" id="1_il3u1"]
+[ext_resource type="Theme" uid="uid://cmjq58fujimbt" path="res://main_theme.tres" id="2_vomi7"]
+[ext_resource type="Texture2D" uid="uid://bnlflpf5n5vx7" path="res://Assets/kenney_ui-pack-adventure/Vector/button_red.svg" id="3_wevku"]
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_il3u1"]
+file = "res://Assets/karina-formanova-rainforest-animation.ogv"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_apu6u"]
+texture = ExtResource("3_wevku")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bv7n5"]
+texture = ExtResource("3_wevku")
+
+[node name="LevelSelect" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("1_il3u1")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -860.0
+offset_top = -489.0
+offset_right = 1020.0
+offset_bottom = 551.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = SubResource("VideoStreamTheora_il3u1")
+autoplay = true
+loop = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(200, 0)
+layout_direction = 2
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -50.5
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_vomi7")
+
+[node name="Level1Button" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("2_vomi7")
+theme_override_colors/font_color = Color(0.42745098, 0.29411766, 0.15294118, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.42745098, 0.29411766, 0.15294118, 1)
+text = "Nivel 1"
+
+[node name="Level2Button" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Nivel 2"
+
+[node name="Level3Button" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Nivel 3"
+
+[node name="Level4Button" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Nivel 4"
+
+[node name="Level5Button" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Nivel 5"
+
+[node name="BackButton" type="Button" parent="VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_apu6u")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bv7n5")
+text = "Volver"
+
+[connection signal="mouse_entered" from="VBoxContainer/Level1Button" to="." method="_on_level_1_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/Level1Button" to="." method="_on_level_1_button_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

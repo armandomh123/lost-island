@@ -1,0 +1,97 @@
+[gd_scene load_steps=11 format=3 uid="uid://bn4t8w4se0bgn"]
+
+[ext_resource type="Script" uid="uid://cfl6tbro03vs4" path="res://main_menu.gd" id="1_7vrkn"]
+[ext_resource type="Theme" uid="uid://cmjq58fujimbt" path="res://main_theme.tres" id="1_fu7sn"]
+[ext_resource type="FontFile" uid="uid://bk65dpjpijgnq" path="res://Assets/Jersey10-Regular.ttf" id="3_glbon"]
+[ext_resource type="Texture2D" uid="uid://d2ttrgjdbtman" path="res://Assets/kenney_ui-pack-adventure/Vector/button_brown.svg" id="4_glbon"]
+[ext_resource type="Texture2D" uid="uid://bnlflpf5n5vx7" path="res://Assets/kenney_ui-pack-adventure/Vector/button_red.svg" id="5_nlkkf"]
+
+[sub_resource type="VideoStreamTheora" id="VideoStreamTheora_glbon"]
+file = "res://Assets/karina-formanova-rainforest-animation.ogv"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_glbon"]
+texture = ExtResource("4_glbon")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nlkkf"]
+texture = ExtResource("4_glbon")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qe12f"]
+texture = ExtResource("5_nlkkf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8qtwp"]
+texture = ExtResource("5_nlkkf")
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_fu7sn")
+script = ExtResource("1_7vrkn")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = SubResource("VideoStreamTheora_glbon")
+autoplay = true
+loop = true
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 2.0
+offset_top = 83.0
+offset_right = 2.0
+offset_bottom = 191.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("3_glbon")
+theme_override_font_sizes/font_size = 100
+text = "Lost Island"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -91.75
+offset_top = -29.0
+offset_right = 91.75
+offset_bottom = 29.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayButton" type="Button" parent="VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(20, 50)
+layout_mode = 2
+theme_override_colors/font_hover_color = Color(0.42745098, 0.29411766, 0.15294118, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_glbon")
+theme_override_styles/hover = SubResource("StyleBoxTexture_nlkkf")
+text = "Jugar"
+
+[node name="QuitButton" type="Button" parent="VBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_qe12f")
+theme_override_styles/hover = SubResource("StyleBoxTexture_8qtwp")
+text = "Salir del juego"
+
+[connection signal="mouse_entered" from="VBoxContainer/PlayButton" to="." method="_on_play_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/PlayButton" to="." method="_on_play_button_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="mouse_entered" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_mouse_entered"]
+[connection signal="mouse_exited" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_mouse_exited"]
+[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

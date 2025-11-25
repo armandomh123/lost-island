@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://by778l87o7cwd"]
+
+[ext_resource type="Script" uid="uid://cl7nblkhcr5x2" path="res://scripts/bullet.gd" id="1_6wip1"]
+[ext_resource type="Texture2D" uid="uid://bv4uqra84jd60" path="res://Assets/Flying-Demon/projectile.png" id="2_0qjqd"]
+
+[node name="Bullet" type="Node2D"]
+script = ExtResource("1_6wip1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, -0.99999905)
+scale = Vector2(0.6041667, 0.53125)
+texture = ExtResource("2_0qjqd")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+position = Vector2(-62, -64)
+rect = Rect2(-89, -73, 304, 276)
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
