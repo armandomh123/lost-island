@@ -2,12 +2,10 @@
 extends Node
 
 # La ruta a todas tus escenas de nivel, en orden.
+# Solo niveles que existen en el repo. Cuando crees nivel_2..5, añádelos aquí.
 var level_paths = [
 	"res://niveles/nivel_1.tscn",
-	"res://niveles/nivel_2.tscn",
-	"res://niveles/nivel_3.tscn",
-	"res://niveles/nivel_4.tscn",
-	"res://niveles/nivel_5.tscn"
+	"res://niveles/boss_arena.tscn",
 ]
 
 # Aquí guardamos el progreso. 
@@ -31,17 +29,23 @@ func unlock_level(level_number):
 # --- Funciones de Guardado y Carga ---
 
 func save_progress():
-	# Abre (o crea) el archivo de guardado
 	var file = FileAccess.open(SAVE_PATH, FileAccess.WRITE)
-	# Guarda la variable
+	if file == null:
+		push_warning("No se pudo guardar progreso: " + str(FileAccess.get_open_error()))
+		return
 	file.store_var(max_level_unlocked)
 	print("Progreso guardado.")
 
 func load_progress():
 	if FileAccess.file_exists(SAVE_PATH):
 		var file = FileAccess.open(SAVE_PATH, FileAccess.READ)
-		# Carga la variable
-		max_level_unlocked = file.get_var()
+		if file == null:
+			push_warning("No se pudo leer guardado, usando defecto.")
+			max_level_unlocked = 1
+			return
+		max_level_unlocked = int(file.get_var())
+		# Clamp por si el guardado viejo pedía niveles que ya no existen
+		max_level_unlocked = clampi(max_level_unlocked, 1, level_paths.size())
 		print("Progreso cargado. Máximo nivel: ", max_level_unlocked)
 	else:
 		print("No se encontró archivo de guardado. Empezando de nuevo.")

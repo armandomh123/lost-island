@@ -1,11 +1,25 @@
 extends Control
 
 
+func _ready() -> void:
+	# En web no hay "salir": ocultamos el botón y apagamos video pesado.
+	if OS.has_feature("web"):
+		var q = get_node_or_null("VBoxContainer/QuitButton")
+		if q:
+			q.hide()
+		var v = get_node_or_null("VideoStreamPlayer")
+		if v:
+			v.stop()
+			v.hide()
+
+
 func _on_play_button_pressed() -> void:
 	get_tree().change_scene_to_file("res://level_select.tscn")
 
 
 func _on_quit_button_pressed() -> void:
+	if OS.has_feature("web"):
+		return
 	get_tree().quit()
 
 # (Asegúrate de haber conectado las señales como se describe arriba)
